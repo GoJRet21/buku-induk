@@ -1,0 +1,16 @@
+Buku Induk Mahasiswa (CodeIgniter 3.1.13 + Bootstrap 5.3.3)
+
+1. Ekstrak folder "buku-induk" ke C:\xampp\htdocs\
+2. Jalankan Apache dan MySQL di XAMPP.
+3. Buka http://localhost/phpmyadmin, pilih Import, lalu pilih database/db_ci3_auth.sql
+4. Buka http://localhost/buku-induk/
+5. Klik "Daftar" untuk membuat akun (belum ada akun bawaan).
+
+Jika MySQL memakai password atau port lain, ubah application/config/database.php.
+
+Mengganti warna: ubah variabel di bagian :root pada assets/css/custom.css.
+Mengganti data profil: application/controllers/Profil.php
+
+PERTEMUAN 12-13 (AJAX dan JSON)
+Import database/pertemuan_12_13.sql lewat phpMyAdmin (tab SQL) satu kali saja.
+Lalu buka menu Mahasiswa: ada kotak "Cari dan ubah data".

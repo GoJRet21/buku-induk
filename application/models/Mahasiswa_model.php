@@ -2,11 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /**
- * Mahasiswa_model
- *
- * Model sederhana yang menyediakan data mahasiswa dummy.
- * Praktikum ini sengaja tidak menggunakan database agar fokus
- * pembelajaran tetap pada integrasi Bootstrap dan pemisahan template.
+ * Mahasiswa_model - akses tabel `mahasiswa` (database db_ci3_auth).
  */
 class Mahasiswa_model extends CI_Model {
 
@@ -81,115 +77,23 @@ class Mahasiswa_model extends CI_Model {
 		return $jumlah;
 	}
 
-	/**
-	 * Data dummy mahasiswa.
-	 *
-	 * Pada aplikasi nyata, method ini diganti dengan query database,
-	 * misalnya: $this->db->get('mahasiswa')->result_array();
-	 *
-	 * @return array
-	 */
+	/** Pertemuan 12: satu mahasiswa berdasarkan id. */
+	public function get_by_id($id)
+	{
+		$this->db->where('id', $id);
+		return $this->db->get('mahasiswa')->row();
+	}
+
+	/** Pertemuan 13: perbarui satu baris. */
+	public function update_data($id, $data)
+	{
+		$this->db->where('id', $id);
+		return $this->db->update('mahasiswa', $data);
+	}
+
+	/** Seluruh data dari tabel `mahasiswa`, urut NIM. */
 	private function data_mahasiswa()
 	{
-		return array(
-			array(
-				'nim'    => '20230001',
-				'nama'   => 'Andi Saputra',
-				'prodi'  => 'Teknik Informatika',
-				'email'  => 'andi.saputra@example.com',
-				'status' => 'Aktif',
-			),
-			array(
-				'nim'    => '20230002',
-				'nama'   => 'Budi Santoso',
-				'prodi'  => 'Sistem Informasi',
-				'email'  => 'budi.santoso@example.com',
-				'status' => 'Aktif',
-			),
-			array(
-				'nim'    => '20230003',
-				'nama'   => 'Citra Lestari',
-				'prodi'  => 'Teknik Komputer',
-				'email'  => 'citra.lestari@example.com',
-				'status' => 'Cuti',
-			),
-			array(
-				'nim'    => '20230004',
-				'nama'   => 'Dewi Anggraini',
-				'prodi'  => 'Teknik Informatika',
-				'email'  => 'dewi.anggraini@example.com',
-				'status' => 'Lulus',
-			),
-			array(
-				'nim'    => '20230005',
-				'nama'   => 'Eko Prasetyo',
-				'prodi'  => 'Sistem Informasi',
-				'email'  => 'eko.prasetyo@example.com',
-				'status' => 'Aktif',
-			),
-			array(
-				'nim'    => '20230006',
-				'nama'   => 'Fitri Handayani',
-				'prodi'  => 'Teknologi Informasi',
-				'email'  => 'fitri.handayani@example.com',
-				'status' => 'Non-Aktif',
-			),
-			array(
-				'nim'    => '20230007',
-				'nama'   => 'Gilang Ramadhan',
-				'prodi'  => 'Teknik Informatika',
-				'email'  => 'gilang.ramadhan@example.com',
-				'status' => 'Aktif',
-			),
-			array(
-				'nim'    => '20230008',
-				'nama'   => 'Hana Permata',
-				'prodi'  => 'Sistem Informasi',
-				'email'  => 'hana.permata@example.com',
-				'status' => 'Aktif',
-			),
-			array(
-				'nim'    => '20230009',
-				'nama'   => 'Irfan Maulana',
-				'prodi'  => 'Teknik Komputer',
-				'email'  => 'irfan.maulana@example.com',
-				'status' => 'Cuti',
-			),
-			array(
-				'nim'    => '20230010',
-				'nama'   => 'Jihan Aulia',
-				'prodi'  => 'Teknologi Informasi',
-				'email'  => 'jihan.aulia@example.com',
-				'status' => 'Aktif',
-			),
-			array(
-				'nim'    => '20230011',
-				'nama'   => 'Kurniawan Adi',
-				'prodi'  => 'Teknik Informatika',
-				'email'  => 'kurniawan.adi@example.com',
-				'status' => 'Lulus',
-			),
-			array(
-				'nim'    => '20230012',
-				'nama'   => 'Lestari Wulandari',
-				'prodi'  => 'Sistem Informasi',
-				'email'  => 'lestari.wulandari@example.com',
-				'status' => 'Aktif',
-			),
-			array(
-				'nim'    => '20230013',
-				'nama'   => 'Muhammad Rizky Pratama',
-				'prodi'  => 'Teknik Komputer',
-				'email'  => 'rizky.pratama@example.com',
-				'status' => 'Aktif',
-			),
-			array(
-				'nim'    => '20230014',
-				'nama'   => 'Nabila Zahra',
-				'prodi'  => 'Teknologi Informasi',
-				'email'  => 'nabila.zahra@example.com',
-				'status' => 'Non-Aktif',
-			),
-		);
+		return $this->db->order_by('nim', 'ASC')->get('mahasiswa')->result_array();
 	}
 }

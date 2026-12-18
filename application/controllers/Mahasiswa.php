@@ -58,6 +58,51 @@ class Mahasiswa extends Auth_Controller {
 		$this->load->view('templates/scripts', $data);
 	}
 
+	/** Pertemuan 12: kirim data satu mahasiswa sebagai JSON. */
+	public function get_mahasiswa($id = '')
+	{
+		$data = NULL;
+		if (ctype_digit((string) $id))
+		{
+			$data = $this->mahasiswa_model->get_by_id($id);
+		}
+		if ( ! $data)
+		{
+			$data = array('error' => 'Data tidak ditemukan');
+		}
+
+		$this->output
+			->set_content_type('application/json')
+			->set_output(json_encode($data));
+	}
+
+	/** Pertemuan 13: simpan perubahan yang dikirim lewat AJAX POST. */
+	public function update()
+	{
+		$id    = $this->input->post('id');
+		$nim   = trim((string) $this->input->post('nim'));
+		$nama  = trim((string) $this->input->post('nama'));
+		$email = trim((string) $this->input->post('email'));
+
+		if ( ! ctype_digit((string) $id) OR $nim === '' OR $nama === ''
+			OR ! filter_var($email, FILTER_VALIDATE_EMAIL)
+			OR ! $this->mahasiswa_model->get_by_id($id))
+		{
+			$status = array('status' => FALSE, 'pesan' => 'Data tidak valid');
+		}
+		else
+		{
+			$this->mahasiswa_model->update_data($id, array(
+				'nim' => $nim, 'nama' => $nama, 'email' => $email
+			));
+			$status = array('status' => TRUE, 'pesan' => 'Data berhasil diperbarui');
+		}
+
+		$this->output
+			->set_content_type('application/json')
+			->set_output(json_encode($status));
+	}
+
 	/**
 	 * Halaman form tambah mahasiswa.
 	 *
